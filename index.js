@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express=require("express");
 const app=express();
 const mongoose=require("mongoose")
@@ -12,7 +13,7 @@ app.engine("ejs",ejsMate)
 app.use(methodOverride("_method"));
 app.use(methodOverride('X-HTTP-Method-Override'))
 app.use(express.urlencoded({extended : true}))
-const mongo_url='mongodb://127.0.0.1:27017/wanderLust';
+const mongo_url=process.env.ATLASDB_URL
 
 async function main() {
     await mongoose.connect(mongo_url);
@@ -21,9 +22,7 @@ main().then(res =>{
     console.log("connect to db")
 }).catch(err => console.log(err));
 app.get("/", (req,res)=>{
-
-res.redirect("/listing");
-
+    res.redirect("/listing");
 });
 
 app.post("/listing",async(req,res) =>{
@@ -66,7 +65,8 @@ app.get("/listing/:id",async(req,res) =>{
    const splist = await listing.findById(id)
    res.render("listings/show",{splist})
 })
-app.listen(3000,()=>{
+const port=process.env.PORT || 3000;
+app.listen(port,()=>{
     console.log("server is runing")
 })
 console.log("index file reloading")
