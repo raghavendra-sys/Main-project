@@ -21,8 +21,7 @@ main().then(res =>{
     console.log("connect to db")
 }).catch(err => console.log(err));
 app.get("/", (req,res)=>{
-    console.log("ROOT");
-    res.send("ROOT");
+res.redirect("/listing");
 });
 
 app.post("/listing",async(req,res) =>{
