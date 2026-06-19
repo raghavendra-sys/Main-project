@@ -1,0 +1,79 @@
+.navbar{
+    height: 5rem;
+    background-color: white;
+    
+}
+body{
+   font-family: "Roboto", sans-serif !important;
+    
+}
+.fa-compass{
+    color: red;
+    font-size:  2rem;
+}
+.nav-link{
+    color: black !important ;
+}
+.f-details{
+    margin: 10px;
+    
+}
+.f-details a{
+    text-decoration: none;
+    color: black;
+    
+}
+.f-details a:hover{
+    text-decoration: underline;
+    color: #222222;
+}
+.f-social{
+   margin: 10px;
+}
+.f-social a{
+     width: 100%;
+     color: #222222;
+     margin: 5px;
+}
+.f-section{
+    background-color: #ebebeb;
+
+    display: flex;
+    flex-wrap: wrap;
+     justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    
+}
+.f-info-brand{
+    display: block;
+    margin: 10px;
+}
+
+.card {
+    border: none !important;
+    margin-bottom: 20px;
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-body{
+   padding: 0 !important;
+}
+.card-body p{
+    font-weight: 400;
+}
+.list-anchor{
+    text-decoration: none;
+}
+.all-listings{
+    padding-left: 50px;
+    padding-top: 20px;
+}
+.container{
+    flex: 1;
+   
+}

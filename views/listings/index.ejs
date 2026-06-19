@@ -1,0 +1,26 @@
+<% layout("layouts/boilerplate.ejs") %>
+<body>
+    <h5>All listings</h5>
+    <div class="row all-listings  ">
+          
+
+              <% for(let list of alllistings){ %>
+                
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+                        <a href="/listing/<%=list._id%>" class="list-anchor">
+                        
+                        <div class="card" style="width: 18rem;">
+                     <img src="<%=list.image.url%>" class="card-img-top" alt="..." style="height: 18rem;">
+                     <div class="card-body">
+                       <p class="card-text"><b><%=list.title%> </b><br>
+                           &#8377;<%=list.price%>/night
+                       </p>
+                     </div>
+                    </div>
+            </a>
+      </div>
+      <% } %>
+            
+    </div>
+  
+</body>

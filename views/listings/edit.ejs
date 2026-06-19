@@ -1,0 +1,36 @@
+<% layout("layouts/boilerplate.ejs") %>
+
+    <body>
+      
+          <h2>Edit your Listing</h2> 
+
+            <form action="/listing/<%= editlist._id %>?_method=PUT" method="POST" class="edit-form">
+                <div class="mb-3">
+                    
+                <label for="exampleFormControlInput1" class="form-label">*Title</label> 
+                    <input type="text" name="title" class="form-control" value="<%= editlist.title %>"><br><br>
+               
+         
+            <label for="description" class="form-label">*Descrption</label>
+             <input type="text" name="description" class="form-control" value="<%= editlist.description %>"><br><br>
+
+         
+              <label for="description" class="form-label">*Image Link</label>
+        <input  name="image[url]" class="form-control" value="<%= editlist.image.url %>"><br>
+        <br>
+            <label for="description" class="form-label">*Price</label>
+        <input type="number" name="price" class="form-control" value="<%= editlist.price %>"><br><br>
+
+           <label for="description" class="form-label">*Location</label>
+        <input type="text" name="location" class="form-control" value="<%= editlist.location %>"><br><br>
+
+           <label for="description" class="form-label">*Country</label>
+        <input type="text" name="country" class="form-control" value="<%= editlist.country %>"><br><br>
+    
+      <button type="submit" class="btn btn-danger">Edit</button>
+                </div>
+    </form>
+        
+        
+    </body>
+    

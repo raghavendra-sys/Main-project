@@ -1,0 +1,40 @@
+<% layout("layouts/boilerplate.ejs") %>
+<body>
+    <div class="row col-8 offset-2">
+    <h1>Add new listing</h1>
+    
+    <form action="/listing" method="POST">
+        <div class="mb-3">
+  <label for="title" class="form-label">Title</label>
+  <input type="text" name="title" class="form-control"  placeholder="Add a catchy title">
+        </div>
+
+        <div class="mb-3">
+
+    <label for="descriptioon" class="form-label">Descrption</label>
+    <textarea class="form-control" name="desciption" id="exampleFormControlTextarea1" rows="3"></textarea>
+
+        </div>
+        <div class="mb-3">
+             <label for="image" class="form-label">Image link</label>
+            <input  name : "image" placeholder="Enter image url/Link" class="form-control"><br>
+        </div>
+        <div class="mb-2">
+            <label for="price" class="form-label">Price </label>
+            <input  name="price" placeholder="Enter price"  class="form-control"><br><br>
+        </div>
+        <div class="row">
+            <div class="mb-3 col-md-6 col-lg-12 ">
+                <label for="location" class="form-label">location</label>
+                <input  name="location" placeholder="Enter location" class="form-control">
+            </div>
+            <div class="mb-3  col-md-6 col-lg-12">
+                <label for="country" class="form-label">*country</label>
+                <input name="country" placeholder="Enter country" class="form-control">
+    
+            </div>
+        </div>
+       <button type="submit" class="btn btn-dark mb-3">Add</button>
+    </form>
+</div>
+</body>

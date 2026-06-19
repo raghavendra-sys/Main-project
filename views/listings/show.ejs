@@ -1,0 +1,45 @@
+<% layout("layouts/boilerplate.ejs") %>
+
+<body>
+  <div class="container mt-3">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8 col-lg-6">
+
+        <div class="card">
+          <h3 class="p-3">Listing Details :</h3>
+
+          <img src="<%= splist.image.url %>"
+               class="card-img-top img-fluid"
+               alt="listing image">
+
+          <div class="card-body">
+            <ul>
+              <li><%= splist.title %></li>
+              <li><%= splist.description %></li>
+              <li>&#8377;<%= splist.price %></li>
+              <li><%= splist.location %></li>
+              <li><%= splist.country %></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="d-flex flex-row flex-lg-column gap-2 mt-3">
+          <form action="/listing/<%= splist.id %>/edit" method="GET">
+            <button type="submit" class="btn btn-info">
+              Edit
+            </button>
+          </form>
+
+          <form action="/listing/<%= splist.id %>?_method=DELETE" method="POST">
+            <button type="submit" class="btn btn-danger">
+              Delete
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</body>
+
+
