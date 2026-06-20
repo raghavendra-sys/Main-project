@@ -13,15 +13,17 @@ app.engine("ejs",ejsMate)
 app.use(methodOverride("_method"));
 app.use(methodOverride('X-HTTP-Method-Override'))
 app.use(express.urlencoded({extended : true}))
-const mongo_url=process.env.ATLASDB_URL
+//const mongo_url="mongodb://127.0.0.1:27017/wanderLust";
 
-async function main() {
-    await mongoose.connect(mongo_url);
+async function main() { 
+    await mongoose.connect(process.env.MONGO_URL) .then(() => console.log("DB connected"))
+  .catch(err => console.log(err));
 }
 main().then(res =>{
     console.log("connect to db")
 }).catch(err => console.log(err));
 app.get("/", (req,res)=>{
+    
     res.redirect("/listing");
 });
 
@@ -49,8 +51,15 @@ app.put("/listing/:id",async(req,res) =>{
    res.redirect("/listing");
 })
 app.get("/listing", async(req,res)=>{
-    const alllistings=await listing.find();
-    res.render("listings/index",{alllistings})
+    try{
+         console.log("hitting route list")
+        const alllistings=await listing.find();
+       
+        res.render("listings/index",{alllistings})
+    }catch(err){
+        console.log(err);
+    res.status(500).send("Server Error");
+    }
 });
 app.get("/listing/:id/edit",async (req,res) =>{
     let {id} =req.params;
