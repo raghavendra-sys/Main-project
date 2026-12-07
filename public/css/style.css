@@ -5,7 +5,13 @@
 }
 body{
    font-family: "Roboto", sans-serif !important;
+   display: flex;
+   min-height: 100vh;
+   flex-direction: column;
     
+}
+.container{
+    flex: 1;
 }
 .fa-compass{
     color: red;
@@ -51,7 +57,7 @@ body{
     margin: 10px;
 }
 
-.card {
+.listing-card{
     border: none !important;
     margin-bottom: 20px;
 }
@@ -70,10 +76,28 @@ body{
     text-decoration: none;
 }
 .all-listings{
-    padding-left: 50px;
+
+    
+
+    display: flex;
+    flex-wrap: nowrap;
+
+   
+
     padding-top: 20px;
-}
+
+} 
 .container{
     flex: 1;
    
+}
+#map{
+    height: 400px;
+    width: 80vh;
+}
+
+@media (max-width: 500px) {
+   #filters{
+    display: none;
+   }
 }

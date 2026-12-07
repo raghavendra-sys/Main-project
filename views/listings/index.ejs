@@ -1,9 +1,99 @@
 <% layout("layouts/boilerplate.ejs") %>
 <body>
-  
+   <% if (success && success.length) { %>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <strong>Success!</strong> <%= success[0] %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<% } %>
 
-    <h5>All listings</h5>
-    <div class="row all-listings  ">
+  <style>
+    #filters{
+        display: flex;
+       flex-wrap: wrap;
+    }
+    @media (max-width: 500px) {
+   #filters{
+    display: none;
+   }
+}
+    .filter{
+        text-align: center;
+        margin-right: 2rem;
+        margin-top: 2rem;
+        opacity: 0.7;
+    }
+    .filter:hover{
+        opacity: 1;
+        cursor: pointer;
+
+    }
+     .toggler{
+         margin: 25px;
+        border: 1px solid black;
+        border-radius: 1rem;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+     }
+     .gst{
+        display: none;
+     }
+  </style>
+<div id="filters">
+    <div class="filter">
+        <i class="fa-solid fa-fire"></i>
+        <p>Trending</p>
+    </div>
+    <div class="filter">
+        <i class="fa-solid fa-bed"></i>
+        <p>Rooms</p>
+    </div>
+       <div class="filter">
+        <i class="fa-solid fa-city"></i>
+        <p>Iconic cities</p>
+    </div>
+    <div class="filter">
+        <i class="fa-solid fa-mountain"></i>
+        <p>Mountains</p>
+    </div>
+       <div class="filter">
+        <i class="fa-brands fa-fort-awesome"></i>
+        <p>Castle</p>
+    </div>
+    <div class="filter">
+        <i class="fa-solid fa-person-swimming"></i>
+        <p>Amazing pools</p>
+    </div>
+       <div class="filter">
+      <i class="fa-solid fa-campground"></i>
+        <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-cow"></i>
+        <p>Farms</p>
+    </div>
+       <div class="filter">
+        <i class="fa-solid fa-snowflake"></i>
+        <p>Arctic</p>
+    </div>
+     <div class="filter">
+      <i class="fa-solid fa-igloo"></i>
+        <p>Domes</p>
+    </div>
+     <div class="filter">
+        <i class="fa-solid fa-ferry"></i>
+        <p>Boats</p>
+    </div>
+    <div class="toggler">
+      <div class="form-check-reverse form-switch">
+  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+  <label class="form-check-label" for="switchCheckDefault">Show after all tax</label>
+</div>
+    </div>
+   
+</div>
+    <div class="row all-listings mt-3  ">
           
 
               <% for(let list of alllistings){ %>
@@ -11,11 +101,13 @@
                 <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
                         <a href="/listing/<%=list._id%>" class="list-anchor">
                         
-                        <div class="card" style="width: 18rem;">
-                     <img src="<%=list.image.url%>" class="card-img-top" alt="..." style="height: 18rem;">
-                     <div class="card-body">
+                        <div class="card listing-card" >
+                          
+                      <img src="<%=list.image.url%>" class="card-img-top" alt="..." style="height: 18rem;">
+                    <div class="card-body"> 
                        <p class="card-text"><b><%=list.title%> </b><br>
                            &#8377;<%=list.price%>/night
+                             <i class="gst" >+18%GST</i>
                        </p>
                      </div>
                     </div>
@@ -26,3 +118,21 @@
     </div>
   
 </body>
+
+<script>
+    let toggler=document.getElementById("switchCheckDefault");
+
+    toggler.addEventListener("click",()=>{
+        let Gst=document.getElementsByClassName("gst")
+    for(gs of Gst){
+        if(gs.style.display != "inline"){
+            gs.style.display = "inline";
+        }else{
+
+            gs.style.display = "none"
+        }
+        
+    }
+
+    })
+</script>

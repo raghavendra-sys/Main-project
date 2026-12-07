@@ -1,3 +1,15 @@
+  <style>
+    .sym{
+      display: inline;
+      margin: 3px;
+    }
+    .btn-symbol{
+      border-radius: 1rem;
+    }
+    .btn-symbol:hover{
+       background-color: red;
+    }
+  </style>
 <nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
   <div class="container-fluid">
     <a class="navbar-brand" href="/"><i class="fa-solid fa-compass"></i></a>
@@ -6,9 +18,29 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link "  href="/">Home</a>
-        <a class="nav-link" href="/listing">All listings</a>
+      
+        <a class="nav-link" href="/listing">Explore</a>
+        <a href=""></a>
+      </div>
+      <div class="search ms-auto">
+        <form class="d-flex">
+        <input class="form-control me-2" type="search" placeholder="Search Destinations" aria-label="Search">
+        
+        <button class="btn btn-outline-success btn-symbol" type="submit"><i class="fa-solid fa-magnifying-glass sym"></i>Search</button>
+      </form>
+      </div>
+      <div class="navbar-nav ms-auto">
         <a class="nav-link" href="/listing/new">Add new listing</a>
+        <% if(!currUser) {%>
+          
+        <a class="nav-link "  href="/signup">Sign Up</a>
+        <a class="nav-link" href="/login">Sign In</a>
+
+        <%}%>
+        <% if(currUser) {%>
+
+          <a class="nav-link" href="/logout">Log Out</a>
+          <%}%>
         
       </div>
     </div>

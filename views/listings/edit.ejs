@@ -1,35 +1,61 @@
 <% layout("layouts/boilerplate.ejs") %>
 
     <body>
-      
+          <div class="row col-8 offset-1"></div>
           <h2>Edit your Listing</h2> 
 
-            <form action="/listing/<%= editlist._id %>?_method=PUT" method="POST" class="edit-form">
-                <div class="mb-3">
-                    
-                <label for="exampleFormControlInput1" class="form-label">*Title</label> 
-                    <input type="text" name="title" class="form-control" value="<%= editlist.title %>"><br><br>
+            <form action="/listing/<%= editlist._id %>?_method=PUT" method="POST" class="edit-form needs-validation" novalidate enctype="multipart/form-data">
+           
+                    <div class="mb-3">
+
+                        <label for="exampleFormControlInput1" class="form-label">*Title</label> 
+                            <input  name="title" class="form-control" value="<%= editlist.title %>" required><br><br>
+                            <div class="invalid-feedback">Please choose a Title.</div>
+                    </div>
                
-         
-            <label for="description" class="form-label">*Descrption</label>
-             <input type="text" name="description" class="form-control" value="<%= editlist.description %>"><br><br>
+            <div class="mb-3 ml-3">
 
-         
-              <label for="description" class="form-label">*Image Link</label>
-        <input  name="image[url]" class="form-control" value="<%= editlist.image.url %>"><br>
-        <br>
-            <label for="description" class="form-label">*Price</label>
-        <input type="number" name="price" class="form-control" value="<%= editlist.price %>"><br><br>
+                <label for="description" class="form-label">*Descrption</label>
+                 <input  name="description" class="form-control" value="<%= editlist.description %>" required><br><br>
+                  <div class="invalid-feedback">Write Review about the place</div>
+            </div>
+                
+               <div class="mb-3">
 
-           <label for="description" class="form-label">*Location</label>
-        <input type="text" name="location" class="form-control" value="<%= editlist.location %>"><br><br>
+                <p>Original image</p>
+                 <img src="<%= updated2img%>" alt="">
+             
+               </div>
 
-           <label for="description" class="form-label">*Country</label>
-        <input type="text" name="country" class="form-control" value="<%= editlist.country %>"><br><br>
+
+               <div class="mb-3">
+
+                   <label for="images" class="form-label">Upload Image</label>
+             <input type="file"  name="image[url]" class="form-control"  required ><br><br>
+             
+               </div>
+            <div class="mb-3">
+
+                <label for="price" class="form-label">*Price</label>
+            <input  name="price" class="form-control" value="<%= editlist.price %>" required><br><br>
+              <div class="invalid-feedback">Enter price </div>
+            </div>
+            <div class="mb-3">
+
+                <label for="location" class="form-label">*Location</label>
+             <input  name="location" class="form-control" value="<%= editlist.location %>"  required><br><br>
+             <div class="invalid-feedback">Enter location</div>
+            </div>
+            <div class="mb-3">
+
+                <label for="country" class="form-label">*Country</label>
+             <input  name="country" class="form-control" value="<%= editlist.country %>" required><br><br>
+             <div class="invalid-feedback">Enter valid country</div>
+            </div>
     
       <button type="submit" class="btn btn-danger">Edit</button>
-                </div>
     </form>
+</div>
         
         
     </body>

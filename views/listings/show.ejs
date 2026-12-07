@@ -1,20 +1,24 @@
 <% layout("layouts/boilerplate.ejs") %>
-
+<script>
+  const mapToken="<%= process.env.MAP_TOKEN%>";
+  const splist = <%- JSON.stringify(splist) %>
+</script>
 <body>
   <div class="container mt-3">
     <div class="row justify-content-center">
       <div class="col-12 col-md-8 col-lg-6">
 
-        <div class="card">
-          <h3 class="p-3">Listing Details :</h3>
+        <div class="card listing-card">
+          <h3 class="p-3"><%= splist.title %></h3>
 
           <img src="<%= splist.image.url %>"
                class="card-img-top img-fluid"
                alt="listing image">
 
           <div class="card-body">
+            <p>Owned by <%=splist.owner.username%></p>
             <ul>
-              <li><%= splist.title %></li>
+            
               <li><%= splist.description %></li>
               <li>&#8377;<%= splist.price %></li>
               <li><%= splist.location %></li>
@@ -24,6 +28,7 @@
         </div>
 
         <div class="d-flex flex-row flex-lg-column gap-2 mt-3">
+          <%if(currUser._id.equals(splist.owner._id)){ %>
           <form action="/listing/<%= splist.id %>/edit" method="GET">
             <button type="submit" class="btn btn-info">
               Edit
@@ -35,11 +40,91 @@
               Delete
             </button>
           </form>
+          <% } else { %>
+               <div class="alert alert-dark alert-dismissible fade show reminder-box"
+     role="alert">
+  <strong>Reminder!</strong>
+  <br>
+  you cannot modify this one
+
+  <button type="button" class="btn-close btn-close-white"
+          data-bs-dismiss="alert"
+          aria-label="Close"></button>
+</div>
+            <% } %>
+          
+
+
         </div>
 
+        <div class="mt-3">
+          <hr>
+          <h4>Leave a Review</h4>
+          
+          <form action="/listing/<%=splist.id %>/reviews" method="post" novalidate class="needs-validation" >
+            <!-- <div>
+              <label for="rating">Rating</label>
+              <input type="range" name="review[rating]" id="rating" class="form-range" min="1" max="5">
+            </div> -->
+            <div class="mt-3">
+
+              <fieldset class="starability-slot">
+    
+    <input type="radio" id="rating" class="input-no-rate" name="review[rating]" value="0" checked aria-label="No rating." />
+    <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+    <label for="first-rate1" title="Terrible">1 star</label>
+    <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+    <label for="first-rate2" title="Not good">2 stars</label>
+    <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+    <label for="first-rate3" title="Average">3 stars</label>
+    <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+    <label for="first-rate4" title="Very good">4 stars</label>
+    <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+    <label for="first-rate5" title="Amazing">5 stars</label>
+  </fieldset>
+            </div>
+
+            <div>
+              <label for="comment">Comment</label>
+              <textarea name="review[comment]" id="comment" rows="10" cols="50" class="form-control" required ></textarea>
+              <div class="invalid-feedback">Please write a review!</div>
+            </div>
+            <button class="btn btn-light mt-3 mb-3">Submit</button>
+         </form>
+         <hr>
+         <% if(splist.reviews.length > 0)  { %>
+         <div class="row">
+            <p></p><b>All Reviews</b></p>
+
+            <% for(review of splist.reviews) {%>
+                 <div class="card col-5 ms-2 mb-3">
+                  <div class="card-body">
+                     <h5 class="card-title">john smith</h5>
+                       <p class="starability-result" data-rating="<%=review.rating %>">
+  </p>
+
+                      <p class="card-text"><%=review.comment %> </p>
+                      <!-- <p class="card-text"><%=review.rating %> stars </p> -->
+                  </div>
+                   <form action="/listing/<%=splist._id%>/reviews/<%=review._id%>?_method=DELETE" class="mb-3" method="POST">
+                    <button class="btn btn-sm btn-dark">Delete</button>
+                   </form>
+                 </div>
+  
+              <% } %>
+          </div>
+          <% } %>
+          <div class="mb-3">
+            <h3>Where You'll be</h3>
+            <div id="map"></div>
+            
+          </div>
+           
+        </div>
       </div>
     </div>
   </div>
 </body>
 
-
+<script src="/js/map.js">
+</script>
